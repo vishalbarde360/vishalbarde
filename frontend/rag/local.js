@@ -2,16 +2,22 @@ import { email } from "./knowledge.js";
 import { byScore, keywordScores } from "./search.js";
 
 const DATE = /\s+((Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*\s+)?20\d\d$/;
+const LEAD = {
+  Contact: "Here is how to reach Vishal:",
+  "Professional Summary": "A little about Vishal:",
+  Education: "Here is what Vishal studied:",
+  Projects: "Here is one of Vishal's projects:",
+  "Technical Skills": "Vishal works with:",
+};
 const firstLine = (text) => text.split("\n")[0];
 
 /*
-  Answers without an AI model, by quoting the best matching parts of the
-  resume. Used when there is no API key, or the model can't be reached.
+  Answers without an AI model, from the best matching facts about Vishal. Used when there is no API key, or the model can't be reached.
 */
 export function localAnswer(question) {
   const ranked = keywordScores(question).filter((r) => r.score > 0.5).sort(byScore);
   if (!ranked.length) {
-    return `I couldn't find that in the resume. Try asking about skills, projects or education, or email ${email}.`;
+    return `I don't have an answer to that one. Try asking about skills, projects or education, or email ${email}.`;
   }
 
   const best = ranked[0].score;
@@ -32,5 +38,10 @@ export function localAnswer(question) {
     return `These projects match:\n${names.map((n) => `• ${n}`).join("\n")}\nAsk about any of them by name.`;
   }
   const limit = section === "Education" ? 3 : 1;
-  return same.slice(0, limit).map((r) => r.chunk.text.replaceAll(" | ", "\n")).join("\n\n");
+  const facts = same.slice(0, limit).map(({ chunk }) => {
+    // The first two lines of the contact details are only his name and title.
+    const text = section === "Contact" ? chunk.text.split("\n").slice(2).join("\n") : chunk.text;
+    return text.replaceAll(" | ", "\n");
+  });
+  return [LEAD[section], ...facts].filter(Boolean).join("\n\n");
 }

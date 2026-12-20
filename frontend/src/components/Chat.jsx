@@ -33,11 +33,36 @@ function Linked({ text }) {
   });
 }
 
+/* The assistant's face: a speech bubble whose smile is the V of Vishal. */
+function BotMark({ className = "" }) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+      <path
+        d="M14 6h20a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10H23l-9 7v-7a10 10 0 0 1-10-10V16A10 10 0 0 1 14 6Z"
+        fill="var(--color-mint)"
+      />
+      <path d="M14 10h20a6 6 0 0 1 6 5.5Q24 11 8 15.5A6 6 0 0 1 14 10Z" fill="#fff" opacity="0.55" />
+      <g className="bot-eyes" fill="var(--color-evergreen)">
+        <circle cx="15.5" cy="19.5" r="2.8" />
+        <circle cx="32.5" cy="19.5" r="2.8" />
+      </g>
+      <path
+        d="M18 24.5 24 32.5 30 24.5"
+        fill="none"
+        stroke="var(--color-evergreen)"
+        strokeWidth="3.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 /* Waiting mark: the three layers of the stack, lifting in turn. */
 function Thinking() {
   return (
     <div role="status" className="py-1">
-      <span className="sr-only">Looking through the resume</span>
+      <span className="sr-only">Thinking</span>
       <svg viewBox="0 0 48 44" className="h-11 w-12" aria-hidden="true">
         {[2, 1, 0].map((layer) => (
           <motion.path
@@ -46,7 +71,7 @@ function Thinking() {
             transform={`translate(0 ${layer * 8})`}
             animate={{ y: [layer * 8, layer * 8 - 4, layer * 8] }}
             transition={{ duration: 1.2, repeat: Infinity, delay: layer * 0.15, ease: "easeInOut" }}
-            fill={layer === 0 ? "var(--color-lilac)" : "var(--color-mist)"}
+            fill={layer === 0 ? "var(--color-mint)" : "var(--color-mist)"}
             stroke="var(--color-evergreen)"
             strokeWidth="1.5"
             strokeLinejoin="round"
@@ -66,7 +91,7 @@ function Message({ role, text }) {
       transition={{ duration: user ? 0.4 : 0.8, ease }}
       className={
         user
-          ? "ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-lilac px-4 py-2.5"
+          ? "ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-mint px-4 py-2.5"
           : "max-w-[95%]"
       }
     >
@@ -104,7 +129,7 @@ function Panel({ chat, onClose }) {
   return (
     <motion.div
       role="dialog"
-      aria-label="Ask about Vishal"
+      aria-label="Chat with Vishal's assistant"
       initial={still ? { opacity: 0 } : { opacity: 0, scale: 0.6, y: 24 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={still ? { opacity: 0 } : { opacity: 0, scale: 0.8, y: 16 }}
@@ -112,15 +137,19 @@ function Panel({ chat, onClose }) {
       className="fixed inset-x-3 top-3 bottom-3 z-[60] flex origin-bottom-right flex-col overflow-hidden rounded-3xl bg-mist text-evergreen ring-1 ring-evergreen/20 sm:top-auto sm:right-6 sm:bottom-6 sm:left-auto sm:h-[min(38rem,calc(100svh-3rem))] sm:w-[25rem]"
     >
       <div className="flex items-center justify-between bg-evergreen py-4 pr-3 pl-6 text-mist">
-        <h2 className="text-xl font-semibold tracking-tight [font-stretch:108%]">Ask about Vishal</h2>
-        <button type="button" onClick={onClose} aria-label="Close chat" className="grid size-11 place-items-center rounded-full transition-colors hover:text-lilac">
+        <h2 className="flex items-center gap-3 text-xl font-semibold tracking-tight [font-stretch:108%]">
+          <BotMark className="size-9" />
+          Vishal&rsquo;s assistant
+        </h2>
+        <button type="button" onClick={onClose} aria-label="Close chat" className="grid size-11 place-items-center rounded-full transition-colors hover:text-mint">
           <X size={22} aria-hidden="true" />
         </button>
       </div>
 
       <div ref={log} role="log" aria-live="polite" className="flex-1 space-y-5 overflow-y-auto overscroll-contain px-6 py-6">
         <p className="leading-relaxed">
-          Hi, I can answer questions from Vishal&rsquo;s resume and projects. Ask in English, मराठी or हिन्दी.
+          Hey, good to see you here! Curious what Vishal can build for you, or how to reach him? Ask away in English,
+          मराठी or हिन्दी.
         </p>
         {messages.length === 0 && (
           <ul className="border-t border-evergreen/20">
@@ -206,15 +235,18 @@ export default function Chat() {
       <motion.button
         ref={launcher}
         type="button"
+        aria-label="Chat with Vishal's assistant"
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(true)}
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: hidden ? 0 : 1, y: hidden ? 20 : 0 }}
         transition={{ duration: 0.6, ease }}
-        className={`fixed right-4 bottom-4 z-40 h-13 rounded-full bg-mist px-6 font-medium text-evergreen ring-2 ring-evergreen sm:right-6 sm:bottom-6 ${hidden ? "pointer-events-none invisible" : ""}`}
+        className={`fixed right-4 bottom-4 group z-40 grid size-17 place-items-center overflow-hidden rounded-full shadow-lg shadow-evergreen/30 sm:right-6 sm:bottom-6 ${hidden ? "pointer-events-none invisible" : ""}`}
       >
-        Ask about Vishal
+        <span aria-hidden="true" className="bot-ring absolute inset-0 rounded-full" />
+        <span aria-hidden="true" className="absolute inset-[3px] rounded-full bg-evergreen" />
+        <BotMark className="relative mt-1 size-10 transition-transform duration-500 ease-settle group-hover:scale-115 group-hover:-rotate-6" />
       </motion.button>
       <AnimatePresence>{open && <Panel chat={chat} onClose={() => setOpen(false)} />}</AnimatePresence>
     </>

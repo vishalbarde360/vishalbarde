@@ -62,7 +62,7 @@ export default function Nav() {
                 <motion.span
                   layoutId="nav-pill"
                   transition={{ duration: 0.6, ease }}
-                  className="absolute inset-0 rounded-full bg-lilac"
+                  className="absolute inset-0 rounded-full bg-mint"
                 />
               )}
               <span className="relative">{link.label}</span>

@@ -6,7 +6,7 @@ const ease = [0.22, 1, 0.36, 1];
 
 const G = "var(--color-evergreen)";
 const M = "var(--color-mist)";
-const L = "var(--color-mint)";
+const L = "var(--color-lilac)";
 
 /* What is drawn on top of each slab: a screen, a set of routes, a table. */
 function Face({ kind }) {

@@ -5,7 +5,7 @@ import { profile, projects } from "../data";
 
 const tones = [
   "bg-evergreen text-mist",
-  "bg-lilac text-evergreen",
+  "bg-mint text-evergreen",
   "bg-mist text-evergreen ring-1 ring-inset ring-evergreen/25",
 ];
 

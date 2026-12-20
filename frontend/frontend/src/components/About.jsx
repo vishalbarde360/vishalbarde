@@ -14,7 +14,7 @@ export default function About() {
   const words = about.split(" ");
 
   return (
-    <section id="about" className="bg-mint">
+    <section id="about" className="bg-lilac">
       <div className="shell py-28 lg:py-40">
         <h2 className="sr-only">About</h2>
         {/* Words come into focus as you read down the page */}

@@ -1,6 +1,6 @@
 const tones = {
-  evergreen: "bg-evergreen text-mist [--wash:var(--color-lilac)] hover:text-evergreen",
-  lilac: "bg-lilac text-evergreen [--wash:var(--color-mist)]",
+  evergreen: "bg-evergreen text-mist [--wash:var(--color-mint)] hover:text-evergreen",
+  mint: "bg-mint text-evergreen [--wash:var(--color-mist)]",
   line: "text-evergreen ring-1 ring-inset ring-evergreen/30 [--wash:var(--color-evergreen)] hover:text-mist",
   lineMist: "text-mist ring-1 ring-inset ring-mist/40 [--wash:var(--color-mist)] hover:text-evergreen",
 };

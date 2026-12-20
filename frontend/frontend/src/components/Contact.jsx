@@ -8,10 +8,10 @@ import { profile } from "../data";
 const ease = [0.22, 1, 0.36, 1];
 
 const field =
-  "peer w-full border-b border-mist/40 bg-transparent py-3 text-lg text-mist transition-colors placeholder:text-mist/55 focus:border-mint focus:outline-none disabled:opacity-60";
+  "peer w-full border-b border-mist/40 bg-transparent py-3 text-lg text-mist transition-colors placeholder:text-mist/55 focus:border-lilac focus:outline-none disabled:opacity-60";
 
 const inlineButton =
-  "shrink-0 self-end border-b border-mist/40 py-3 text-lg font-medium text-mint transition-colors hover:text-mist disabled:text-mist/55";
+  "shrink-0 self-end border-b border-mist/40 py-3 text-lg font-medium text-lilac transition-colors hover:text-mist disabled:text-mist/55";
 
 function Field({ label, children }) {
   return (
@@ -21,7 +21,7 @@ function Field({ label, children }) {
       {/* Focus line grows from the left */}
       <span
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-mint transition-transform duration-500 ease-settle peer-focus:scale-x-100"
+        className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-lilac transition-transform duration-500 ease-settle peer-focus:scale-x-100"
       />
     </label>
   );
@@ -90,7 +90,7 @@ export default function Contact() {
                 />
               </Field>
               {f.otpVerified ? (
-                <span className="flex items-center gap-2 self-end py-3 text-lg text-mint">
+                <span className="flex items-center gap-2 self-end py-3 text-lg text-lilac">
                   <CircleCheck size={20} aria-hidden="true" /> Verified
                 </span>
               ) : (
@@ -155,7 +155,7 @@ export default function Contact() {
             <AnimatePresence mode="wait" initial={false}>
               {(f.error || f.status) && (
                 <Reveal key={f.error || f.status}>
-                  <p className="flex items-start gap-2.5 text-lg text-mint">
+                  <p className="flex items-start gap-2.5 text-lg text-lilac">
                     {f.error ? (
                       <CircleAlert size={22} className="mt-0.5 shrink-0" aria-hidden="true" />
                     ) : (
@@ -168,7 +168,7 @@ export default function Contact() {
             </AnimatePresence>
           </div>
 
-          <Button as="button" type="submit" tone="mint" disabled={f.busy !== ""} className="w-full sm:w-auto">
+          <Button as="button" type="submit" tone="lilac" disabled={f.busy !== ""} className="w-full sm:w-auto">
             {f.busy === "submit" ? <><Spinner /> Sending</> : "Send message"}
           </Button>
         </form>

@@ -38,7 +38,7 @@ export default function Services() {
                       onClick={() => setActive(i)}
                       onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
                       className={`w-full py-6 text-left text-2xl font-medium tracking-tight transition-[color,font-stretch] duration-500 ease-settle sm:text-3xl ${
-                        isActive ? "text-lilac [font-stretch:112%]" : "[font-stretch:88%]"
+                        isActive ? "text-mint [font-stretch:112%]" : "[font-stretch:88%]"
                       }`}
                     >
                       {service.title}

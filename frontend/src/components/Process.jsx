@@ -16,7 +16,7 @@ function Step({ step, number }) {
         <motion.span
           aria-hidden="true"
           style={{ scale: still ? 1 : fill }}
-          className="absolute inset-0 rounded-full bg-lilac"
+          className="absolute inset-0 rounded-full bg-mint"
         />
         <span className="relative">{number}</span>
       </span>
