@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Vishal Barde portfolio
 
 React 19, Vite, Tailwind CSS 4 and Motion.
@@ -33,3 +34,6 @@ How it works:
 - **Project images:** `public/images/` (about 2:1, WebP)
 - **Resume:** replace `public/resume.pdf`
 - **Contact form API:** `src/hooks/useContactForm.js`
+=======
+# vishalbarde
+>>>>>>> 6af9454d6854be7128b36d27bde6704b9fea652a
