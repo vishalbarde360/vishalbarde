@@ -6,7 +6,7 @@ export const chunks = [
     "id": 0,
     "source": "Resume",
     "section": "Contact",
-    "text": "Vishal Vinod Barde\nFull Stack Developer | MERN Stack | Data Analytics\nbardevishal92@gmail.com | 7796374853 | Pune, Maharashtra | linkedin.com/in/vishal-barde | github.com/vishalbarde360"
+    "text": "Vishal Vinod Barde\nFull Stack Developer | MERN Stack | Data Analytics\nbardevishal92@gmail.com | 7796374853 | Pune, Maharashtra | linkedin.com/in/vishal-barde-22a2a3311/ | github.com/vishalbarde360"
   },
   {
     "id": 1,

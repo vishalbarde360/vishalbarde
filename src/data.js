@@ -9,7 +9,7 @@ export const profile = {
   phone: "+91 7796374853",
   location: "Hadapsar, Pune",
   github: "https://github.com/vishalbarde360",
-  linkedin: "https://linkedin.com/in/vishal-barde",
+  linkedin: "https://linkedin.com/in/vishal-barde-22a2a3311/",
 };
 
 export const navLinks = [
