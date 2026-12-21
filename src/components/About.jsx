@@ -14,7 +14,7 @@ export default function About() {
   const words = about.split(" ");
 
   return (
-    <section id="about" className="bg-mint">
+    <section id="about" className="bg-[#0c3a2e] text-mint">
       <div className="shell py-28 lg:py-40">
         <h2 className="sr-only">About</h2>
         {/* Words come into focus as you read down the page */}
@@ -36,16 +36,16 @@ export default function About() {
         </p>
 
         <h3 className="mt-20 text-2xl font-medium tracking-tight lg:mt-28">Education</h3>
-        <ul className="mt-6 border-t border-evergreen/30">
+        <ul className="mt-6 border-t border-mint/25">
           {education.map((item) => (
             <li
               key={item.degree}
-              className="grid gap-x-8 gap-y-1 border-b border-evergreen/30 py-6 sm:grid-cols-[1fr_2fr_1fr_auto] sm:items-baseline"
+              className="grid gap-x-8 gap-y-1 border-b border-mint/25 py-6 sm:grid-cols-[1fr_2fr_1fr_auto] sm:items-baseline"
             >
               <span className="text-xl font-semibold tracking-tight">{item.degree}</span>
-              <span>{item.place}</span>
-              <span>{item.years}</span>
-              <span className="sm:text-right">{item.score}</span>
+              <span className="text-mint/80">{item.place}</span>
+              <span className="text-mint/80">{item.years}</span>
+              <span className="text-mint/80 sm:text-right">{item.score}</span>
             </li>
           ))}
         </ul>
