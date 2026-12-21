@@ -5,7 +5,7 @@ import { profile } from "../data";
 const ease = [0.22, 1, 0.36, 1];
 // The request travels through the stack: database up to the interface.
 const STACK = ["MongoDB", "Express.js", "Node.js", "React"];
-const RING = "FULL STACK DEVELOPER • MERN • DATABASE TO UI • ";
+const RING = "FULL STACK DEVELOPER • MERN • DATABASE TO UI • FULL STACK • REACT • NODE • ";
 
 export default function Hero() {
   const still = useReducedMotion();
@@ -118,8 +118,11 @@ export default function Hero() {
             <defs>
               <path id="hero-ring" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0" />
             </defs>
-            <text className="fill-current text-[8.4px] font-medium tracking-[0.28em]">
-              <textPath href="#hero-ring">{RING.repeat(2)}</textPath>
+            {/* textLength = circumference (2π × 92), so the text fits the circle exactly once */}
+            <text className="fill-current text-[9px] font-medium" textLength="578" lengthAdjust="spacing">
+              <textPath href="#hero-ring" textLength="578" lengthAdjust="spacing">
+                {RING}
+              </textPath>
             </text>
           </motion.svg>
 
@@ -131,7 +134,7 @@ export default function Hero() {
               width="1500"
               height="1500"
               fetchPriority="high"
-              className="absolute bottom-0 left-[-7%] h-auto w-[114%] max-w-none"
+              className="absolute bottom-0 left-1/2 h-auto w-[96%] max-w-none -translate-x-1/2"
             />
           </div>
 
