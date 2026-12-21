@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUp, X } from "lucide-react";
 import { useChat } from "../hooks/useChat";
+import "./launcher.css";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -33,26 +34,33 @@ function Linked({ text }) {
   });
 }
 
-/* The assistant's face: a speech bubble whose smile is the V of Vishal. */
+/* The assistant's mark: a mint speech bubble with an AI sparkle inside. */
 function BotMark({ className = "" }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id="botmark-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="color-mix(in srgb, var(--color-mint) 70%, #fff)" />
+          <stop offset="1" stopColor="var(--color-mint)" />
+        </linearGradient>
+      </defs>
+      {/* Bubble */}
       <path
-        d="M14 6h20a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10H23l-9 7v-7a10 10 0 0 1-10-10V16A10 10 0 0 1 14 6Z"
-        fill="var(--color-mint)"
+        d="M16 5h16a12 12 0 0 1 12 12v8a12 12 0 0 1-12 12H21l-9 7v-7.6A12 12 0 0 1 4 25v-8A12 12 0 0 1 16 5Z"
+        fill="url(#botmark-fill)"
       />
-      <path d="M14 10h20a6 6 0 0 1 6 5.5Q24 11 8 15.5A6 6 0 0 1 14 10Z" fill="#fff" opacity="0.55" />
-      <g className="bot-eyes" fill="var(--color-evergreen)">
-        <circle cx="15.5" cy="19.5" r="2.8" />
-        <circle cx="32.5" cy="19.5" r="2.8" />
-      </g>
+      {/* Big sparkle */}
       <path
-        d="M18 24.5 24 32.5 30 24.5"
-        fill="none"
-        stroke="var(--color-evergreen)"
-        strokeWidth="3.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        className="bot-sparkle"
+        d="M24 13c.9 4.6 3.4 7.1 8 8-4.6.9-7.1 3.4-8 8-.9-4.6-3.4-7.1-8-8 4.6-.9 7.1-3.4 8-8Z"
+        fill="var(--color-evergreen)"
+      />
+      {/* Small sparkle */}
+      <path
+        className="bot-sparkle-sm"
+        d="M34.5 9.5c.35 1.6 1 2.25 2.5 2.5-1.5.25-2.15.9-2.5 2.5-.35-1.6-1-2.25-2.5-2.5 1.5-.25 2.15-.9 2.5-2.5Z"
+        fill="var(--color-evergreen)"
+        opacity="0.7"
       />
     </svg>
   );
@@ -232,22 +240,57 @@ export default function Chat() {
 
   return (
     <>
-      <motion.button
-        ref={launcher}
-        type="button"
-        aria-label="Chat with Vishal's assistant"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        onClick={() => setOpen(true)}
+      <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: hidden ? 0 : 1, y: hidden ? 20 : 0 }}
         transition={{ duration: 0.6, ease }}
-        className={`fixed right-4 bottom-4 group z-40 grid size-17 place-items-center overflow-hidden rounded-full shadow-lg shadow-evergreen/30 sm:right-6 sm:bottom-6 ${hidden ? "pointer-events-none invisible" : ""}`}
+        className={`fixed right-4 bottom-4 z-40 sm:right-6 sm:bottom-6 ${hidden ? "pointer-events-none invisible" : ""}`}
       >
-        <span aria-hidden="true" className="bot-ring absolute inset-0 rounded-full" />
-        <span aria-hidden="true" className="absolute inset-[3px] rounded-full bg-evergreen" />
-        <BotMark className="relative mt-1 size-10 transition-transform duration-500 ease-settle group-hover:scale-115 group-hover:-rotate-6" />
-      </motion.button>
+        <button
+          ref={launcher}
+          type="button"
+          aria-label="Chat with Vishal's assistant"
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          onClick={() => setOpen(true)}
+          className="group relative flex items-center outline-none"
+        >
+          {/* Label that slides out on hover / keyboard focus (desktop only) */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 right-[calc(100%+0.75rem)] flex -translate-y-1/2 translate-x-2 items-center gap-2 rounded-full bg-mist py-2 pr-4 pl-3 text-sm font-semibold whitespace-nowrap text-evergreen opacity-0 shadow-[0_10px_30px_-8px_rgb(0_0_0/0.45)] transition duration-500 ease-settle group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 max-sm:hidden"
+          >
+            <span className="size-1.5 rounded-full bg-evergreen" />
+            Ask about Vishal
+          </span>
+
+          <span className="relative grid size-16 place-items-center transition-transform duration-500 ease-settle group-hover:-translate-y-0.5 group-active:scale-95 sm:size-17">
+            {/* Soft mint pulse */}
+            <span aria-hidden="true" className="launcher-halo absolute inset-0 rounded-full bg-mint/40" />
+            {/* Rotating light on the rim */}
+            <span
+              aria-hidden="true"
+              className="launcher-ring absolute inset-0 rounded-full shadow-[0_14px_32px_-8px_rgb(0_0_0/0.55)]"
+            />
+            {/* Glassy evergreen disc */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-[2.5px] rounded-full bg-[radial-gradient(circle_at_32%_22%,color-mix(in_srgb,var(--color-mint)_30%,var(--color-evergreen))_0%,var(--color-evergreen)_62%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-8px_14px_rgb(0_0_0/0.35)]"
+            />
+            {/* Top gloss */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-[22%] top-[9%] h-[28%] rounded-full bg-gradient-to-b from-white/25 to-transparent"
+            />
+            <BotMark className="relative mt-1 size-9 drop-shadow-[0_3px_6px_rgb(0_0_0/0.35)] transition-transform duration-500 ease-settle group-hover:scale-110 group-hover:-rotate-6 sm:size-10" />
+            {/* Online dot */}
+            <span
+              aria-hidden="true"
+              className="absolute top-1 right-1 size-3.5 rounded-full border-[2.5px] border-evergreen bg-mint shadow-[0_0_10px_var(--color-mint)]"
+            />
+          </span>
+        </button>
+      </motion.div>
       <AnimatePresence>{open && <Panel chat={chat} onClose={() => setOpen(false)} />}</AnimatePresence>
     </>
   );
