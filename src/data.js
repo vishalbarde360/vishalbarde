@@ -37,14 +37,7 @@ export const projects = [
     live: "https://chatapp-ecru-nine.vercel.app/",
     github: "https://github.com/vishalbarde360/whatsapp-clone",
   },
-  {
-    name: "Markwebix CRM",
-    desc: "A company website with customer management behind it: leads, contacts and the sales pipeline, with a role-based dashboard.",
-    stack: ["React", "Node.js", "Express.js", "MongoDB"],
-    image: "/images/markwebix.webp",
-    live: "https://markwebix.vercel.app/",
-    github: "https://github.com/vishalbarde360/Markwebix-",
-  },
+  
   {
     name: "Pankaj Jewellers",
     desc: "A client project: an online showcase for a jewellery shop, with collections, a wishlist, a bag and a way to book a visit.",
